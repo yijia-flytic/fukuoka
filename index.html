@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福岡家族之旅 2025 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f3;
+    --warm-white: #fffcf8;
+    --ink: #1a1208;
+    --ink-light: #4a3f30;
+    --ink-muted: #8a7a68;
+    --sakura: #e8a0b4;
+    --sakura-light: #f5d6e2;
+    --sakura-pale: #fdf0f4;
+    --matcha: #7a9b76;
+    --matcha-light: #d4e6d1;
+    --gold: #c9963a;
+    --gold-light: #f0deb8;
+    --sky: #7aabcc;
+    --border: rgba(26,18,8,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 28px 60px;
+    overflow: hidden;
+    background: #1a1208;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://source.unsplash.com/1200x800/?fukuoka,japan,night');
+    background-size: cover;
+    background-position: center 40%;
+    opacity: 0.55;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,18,8,0.1) 0%,
+      rgba(26,18,8,0.05) 40%,
+      rgba(26,18,8,0.85) 100%
+    );
+  }
+
+  .hero-petals {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--sakura-light);
+    text-transform: uppercase;
+    border: 1px solid rgba(232,160,180,0.4);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 10vw, 64px);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-chip {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ─── FLIGHT CARD ─── */
+  .section { padding: 0 20px; }
+
+  .flight-strip {
+    margin: 32px 20px;
+    background: var(--ink);
+    border-radius: 20px;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .flight-row {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    gap: 12px;
+    position: relative;
+  }
+
+  .flight-row + .flight-row {
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .flight-badge {
+    background: var(--sakura);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .flight-route {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .flight-arrow {
+    font-size: 14px;
+    color: var(--sakura);
+  }
+
+  .flight-time {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .flight-time strong {
+    display: block;
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+  }
+
+  /* ─── HOTEL CARD ─── */
+  .hotel-card {
+    margin: 0 20px 36px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hotel-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--sakura-pale);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .hotel-info { flex: 1; }
+  .hotel-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .hotel-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── DAY SECTION ─── */
+  .day-section {
+    margin-bottom: 8px;
+  }
+
+  .day-header {
+    margin: 0 20px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .day-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.12em;
+  }
+
+  .day-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .day-date {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+
+  .day-chevron {
+    font-size: 18px;
+    color: var(--ink-muted);
+    transition: transform 0.3s ease;
+  }
+
+  .day-header.open .day-chevron {
+    transform: rotate(180deg);
+  }
+
+  .day-body {
+    display: none;
+    padding: 0 20px 24px;
+  }
+
+  .day-body.open {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SCENE PHOTO ─── */
+  .scene-photo {
+    width: 100%;
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .scene-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .scene-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 16px 12px;
+    background: linear-gradient(to top, rgba(26,18,8,0.7), transparent);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 44px;
+    flex-shrink: 0;
+  }
+
+  .tl-time {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    line-height: 1.3;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sakura);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--sakura);
+    flex-shrink: 0;
+  }
+
+  .tl-dot.transport { background: var(--sky); box-shadow: 0 0 0 1px var(--sky); }
+  .tl-dot.food      { background: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .tl-dot.lodging   { background: var(--matcha); box-shadow: 0 0 0 1px var(--matcha); }
+
+  .tl-line {
+    flex: 1;
+    width: 1px;
+    background: var(--border);
+    margin-top: 4px;
+  }
+
+  .tl-content {
+    flex: 1;
+    padding-top: 0;
+  }
+
+  .tl-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .tl-label.food      { color: var(--gold); }
+  .tl-label.transport { color: var(--sky); }
+  .tl-label.lodging   { color: var(--matcha); }
+
+  .tl-main {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .tl-reserved {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--matcha-light);
+    color: var(--matcha);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: 6px;
+    font-weight: 500;
+  }
+
+  .tl-tip {
+    margin-top: 8px;
+    background: var(--gold-light);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  .tl-tip::before {
+    content: '💡 ';
+  }
+
+  .tl-backup {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .tl-backup::before {
+    content: '備案 · ';
+    font-style: italic;
+  }
+
+  /* ─── PHOTO STRIP ─── */
+  .photo-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 -20px 20px;
+    padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .photo-strip::-webkit-scrollbar { display: none; }
+
+  .photo-strip img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ─── TIPS SECTION ─── */
+  .tips-section {
+    margin: 8px 20px 48px;
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 28px 24px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .tips-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    color: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tips-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tip-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .tip-emoji {
+    font-size: 20px;
+    width: 32px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .tip-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.7; }
+  .tip-text strong { color: rgba(255,255,255,0.95); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 32px 20px 48px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  footer .footer-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--sakura);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ─── LEGEND ─── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .expand-all-btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 0 auto 8px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 12px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .expand-all-btn:active { background: var(--sakura-pale); }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 36px 20px 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-petals" id="petals"></div>
+  <div class="hero-content">
+    <span class="hero-tag">✈ 家族同行 · 福岡五日</span>
+    <div class="hero-title">Fukuoka<br>2025</div>
+    <div class="hero-subtitle">春日九州，闔家出遊</div>
+    <div class="hero-meta">
+      <span class="hero-chip">🗓 4/10 — 4/14</span>
+      <span class="hero-chip">✈ 星宇航空</span>
+      <span class="hero-chip">👨‍👩‍👦 3 人同行</span>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<div class="section-label">航班資訊</div>
+<div class="flight-strip">
+  <div class="flight-row">
+    <span class="flight-badge">去程</span>
+    <div class="flight-route">
+      <span>台北</span>
+      <span class="flight-arrow">→</span>
+      <span>福岡</span>
+    </div>
+    <div class="flight-time">
+      <strong>09:35 → 13:05</strong>
+      4 月 10 日（五）
+    </div>
+  </div>
+  <div class="flight-row">
+    <span class="flight-badge" style="background:var(--matcha-light); color:var(--matcha)">回程</span>
+    <div class="flight-route">
+      <span>福岡</span>
+      <span class="flight-arrow">→</span>
+      <span>台北</span>
+    </div>
+    <div class="flight-time">
+      <strong>14:15 → 15:45</strong>
+      4 月 14 日（二）
+    </div>
+  </div>
+</div>
+
+<!-- HOTEL -->
+<div class="hotel-card">
+  <div class="hotel-icon">🏨</div>
+  <div class="hotel-info">
+    <div class="hotel-name">The Blossom Hakata Premier</div>
+    <div class="hotel-sub">七隈線「櫛田神社前站」5 號出口（有電梯）<br>步行 2 分鐘 · 4 晚住宿</div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="section-label">行程說明</div>
+<div class="legend" style="margin: 0 20px 8px;">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sakura)"></div>景點</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>餐飲</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--sky)"></div>交通</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--matcha)"></div>住宿</div>
+</div>
+
+<button class="expand-all-btn" onclick="toggleAll()" id="expandBtn">展開所有天數 ▾</button>
+
+<!-- ─────────── DAY 1 ─────────── -->
+<div class="day-section">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-inner">
+      <div>
+        <div class="day-number">DAY 01</div>
+        <div class="day-title">抵達福岡 · 博多夜遊</div>
+        <div class="day-date">4 月 10 日（五）</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="scene-photo">
+      <img src="https://source.unsplash.com/800x500/?fukuoka,japan,city" alt="福岡夜景" loading="lazy">
+      <div class="scene-caption">博多運河城 · 鋼彈水舞秀</div>
+    </div>
+
+    <div class="photo-strip">
+      <img src="https://source.unsplash.com/400x300/?hakata,fukuoka" alt="博多" loading="lazy">
+      <img src="https://source.unsplash.com/400x300/?shrine,japan,torii" alt="櫛田神社" loading="lazy">
+      <img src="https://source.unsplash.com/400x300/?japan,street,night" alt="博多街道" loading="lazy">
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">13:05</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">抵達</div>
+          <div class="tl-main">福岡機場落地</div>
+          <div class="tl-desc">預計 14:00 完成通關。國際線人潮多，入境後稍微加快腳步前往排隊。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">14:30</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">交通</div>
+          <div class="tl-main">前往飯店 Check-in</div>
+          <div class="tl-desc">機場接駁車 → 地鐵空港線「博多站」→ 轉七隈線 → 櫛田神社前站（5 號出口有電梯）</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">16:00</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">景點</div>
+          <div class="tl-main">櫛田神社 & 博多運河城散策</div>
+          <div class="tl-desc">福岡最具代表性的古老神社，旁邊緊接著充滿設計感的運河城購物中心，散步逛街兩不誤。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">18:45</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">晚餐</div>
+          <div class="tl-main">蔥鍋専門店 春いち <span class="tl-reserved">✓ 已預約</span></div>
+          <div class="tl-desc">甜蔥黑豚鍋，全熟食材對長輩非常友善，暖胃又鮮甜。</div>
+          <div class="tl-backup">釜めし ビクトリア（天神老字號鐵鍋飯）</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">21:00</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">表演</div>
+          <div class="tl-main">博多運河城 鋼彈全景水舞秀</div>
+          <div class="tl-desc">每場約 10 分鐘，於下午逛街時確認現場看板時間。</div>
+          <div class="tl-tip">4 月中晚間約 12–15°C，運河邊風大，記得帶件防風外套。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">21:20</div>
+          <div class="tl-dot food"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">採買</div>
+          <div class="tl-main">MaxValu Express 博多祇園店</div>
+          <div class="tl-desc">買福岡草莓與鮮乳回飯店，結束美好的第一天 🍓</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── DAY 2 ─────────── -->
+<div class="day-section">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-inner">
+      <div>
+        <div class="day-number">DAY 02</div>
+        <div class="day-title">小倉新幹線 · 門司港懷舊</div>
+        <div class="day-date">4 月 11 日（六）</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="scene-photo">
+      <img src="https://source.unsplash.com/800x500/?japan,port,historic" alt="門司港" loading="lazy">
+      <div class="scene-caption">門司港懷舊區 · 關門大橋夕陽</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">09:00</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">早餐</div>
+          <div class="tl-main">FUGLEN FUKUOKA ☕</div>
+          <div class="tl-desc">博多站筑紫口 Hakata East Terrace 1F，悠閒享用北歐風格咖啡與早餐。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">10:36</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">新幹線</div>
+          <div class="tl-main">博多 → 小倉（希望號 22 號）🚄</div>
+          <div class="tl-desc">10:51 抵達小倉，車程僅 15 分鐘。</div>
+          <div class="tl-tip">屬「山陽新幹線」（JR 西日本），購票請找藍色售票機或藍色櫃檯，勿找白色/紅色的。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">11:00</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">景點</div>
+          <div class="tl-main">魚町銀天街 → 旦過市場</div>
+          <div class="tl-desc">從車站南口出發，穿越有頂棚的拱廊商店街，感受北九州在地生活氣息。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">12:20</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">午餐</div>
+          <div class="tl-main">田舍庵 小倉本店（百年鰻魚飯）</div>
+          <div class="tl-desc">米其林推薦名店，假日無法預約，請耐心等候，絕對值得！</div>
+          <div class="tl-backup">一蘭拉麵 小倉店</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">13:45</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">景點</div>
+          <div class="tl-main">小倉城 & 庭園</div>
+          <div class="tl-desc">步行 10–15 分鐘，欣賞白牆天守閣與日式庭園，在城下散步拍照。</div>
+          <div class="tl-tip">若長輩腳痠，建議從小倉城叫計程車（Uber/GO）直接回小倉站，保留下半場體力給門司港。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">15:17</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">JR 列車</div>
+          <div class="tl-main">小倉 → 門司港（鹿兒島本線）🚃</div>
+          <div class="tl-desc">建議 15:17 或 15:34 班次，車程 14 分鐘，15:31 抵達門司港。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">15:45</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">景點 + 下午茶</div>
+          <div class="tl-main">門司港懷舊區 & 聖代下午茶</div>
+          <div class="tl-desc">漫步紅磚造建築群，在 Mooon de Retro 吃聖代欣賞關門大橋夕陽。</div>
+          <div class="tl-tip">靠窗位子熱門，若無座位，就坐在窗邊欣賞大橋夕陽也很愜意。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">17:54</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">新幹線</div>
+          <div class="tl-main">小倉 → 博多（希望號 41 號）🚄</div>
+          <div class="tl-desc">18:09 抵達博多，準時出發享用晚餐。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">18:15</div>
+          <div class="tl-dot food"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">晚餐</div>
+          <div class="tl-main">梅山鉄平食堂 博多店 🐟</div>
+          <div class="tl-desc">出站後直接前往，避開下班人潮，享受職人鮮魚定食。</div>
+          <div class="tl-backup">うなぎの江藤（高品質鰻魚飯）</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── DAY 3 ─────────── -->
+<div class="day-section">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-inner">
+      <div>
+        <div class="day-number">DAY 03</div>
+        <div class="day-title">太宰府 · 別府纜車 · 由布院</div>
+        <div class="day-date">4 月 12 日（日）Klook 巴士團</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="scene-photo">
+      <img src="https://source.unsplash.com/800x500/?yufuin,japan,onsen" alt="由布院" loading="lazy">
+      <div class="scene-caption">由布院 · 金鱗湖晨霧</div>
+    </div>
+
+    <div class="photo-strip">
+      <img src="https://source.unsplash.com/400x300/?japan,shrine,temple" alt="太宰府" loading="lazy">
+      <img src="https://source.unsplash.com/400x300/?ropeway,mountain,japan" alt="別府纜車" loading="lazy">
+      <img src="https://source.unsplash.com/400x300/?japan,lake,onsen" alt="由布院" loading="lazy">
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">08:20</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">集合</div>
+          <div class="tl-main">博多車站「筑紫口」Lawson 前</div>
+          <div class="tl-desc">08:30 準時發車，請提早 10 分鐘到達集合點。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">08:30</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">Klook 一日遊 #130989</div>
+          <div class="tl-main">太宰府天滿宮 ⛩</div>
+          <div class="tl-desc">日本學問之神菅原道真的長眠之地，走過太鼓橋、在本殿祈求學業與平安。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">午間</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">Klook 一日遊</div>
+          <div class="tl-main">別府纜車 🚡</div>
+          <div class="tl-desc">搭乘纜車登上鶴見岳，俯瞰別府灣全景，天氣好時視野壯闊。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">下午</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">Klook 一日遊</div>
+          <div class="tl-main">由布院自由時間 🌿</div>
+          <div class="tl-desc">漫步金鱗湖畔，逛湯之坪街道的小店、咖啡廳與溫泉土產。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">18:30</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">返回</div>
+          <div class="tl-main">巴士返回博多</div>
+          <div class="tl-tip">週日由布院回博多極易塞車，請留意行程進度。若可能遲到，請請導遊協助聯繫餐廳保留座位。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">18:45</div>
+          <div class="tl-dot food"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">晚餐</div>
+          <div class="tl-main">水炊き 濱田屋 <span class="tl-reserved">✓ 已預約</span></div>
+          <div class="tl-desc">博多名物水炊火鍋，以整隻雞熬製湯底，雞肉嫩滑鮮甜，是一天旅途後最完美的慰藉。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── DAY 4 ─────────── -->
+<div class="day-section">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-inner">
+      <div>
+        <div class="day-number">DAY 04</div>
+        <div class="day-title">和牛涮鍋 · 大濠公園 · 天神血拼</div>
+        <div class="day-date">4 月 13 日（一）</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="scene-photo">
+      <img src="https://source.unsplash.com/800x500/?japan,shopping,city" alt="天神購物" loading="lazy">
+      <div class="scene-caption">天神商圈 · 福岡最大購物區</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">09:00</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">早餐</div>
+          <div class="tl-main">Bread, Espresso & Hakata &&</div>
+          <div class="tl-desc">就在飯店 1 樓，輕鬆的早晨從好麵包與咖啡開始。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">10:45</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">散步</div>
+          <div class="tl-main">博多車站 AMU Plaza 消化散步</div>
+          <div class="tl-desc">輕鬆逛逛，為中午的和牛大餐暖身。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">12:00</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">午餐</div>
+          <div class="tl-main">西新 初喜 Kuuten 博多店 9F <span class="tl-reserved">✓ 已預約</span></div>
+          <div class="tl-desc">JR Hakata City 9 樓，黑毛和牛涮涮鍋。頂樓俯瞰博多市景，邊涮邊賞。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">13:45</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">景點 + 咖啡</div>
+          <div class="tl-main">KUROMON COFFEE & 大濠公園 🌿</div>
+          <div class="tl-desc">搭地鐵至唐人町站，在大濠公園湖畔慢慢散步、喝咖啡。</div>
+          <div class="tl-tip">KUROMON 空間小，若客滿可改去大濠公園內的星巴克或 Royal Garden Cafe，長輩看湖景休息也很棒。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">16:15</div>
+          <div class="tl-dot"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label">購物</div>
+          <div class="tl-main">天神商圈大採買 🛍</div>
+          <div class="tl-desc">Mina / 無印良品 → 唐吉訶德 → 大丸百貨，由北往南逛。</div>
+          <div class="tl-tip">推薦鎖定「岩田屋」或「大丸」，這兩間的退稅手續對觀光客最友善集中。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">18:40</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">回飯店</div>
+          <div class="tl-main">天神南站 → 博多站（七隈線）</div>
+          <div class="tl-desc">18:55 抵達，稍作休息後前往晚餐。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">19:00</div>
+          <div class="tl-dot food"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">晚餐</div>
+          <div class="tl-main">石臼挽蕎麥 石月 福岡店 9F <span class="tl-reserved">✓ 已預約</span></div>
+          <div class="tl-desc">石磨現研蕎麥麵，清爽好消化，為四天的美食之旅畫下優雅句點。</div>
+          <div class="tl-backup">大地烏龍麵 或 天婦羅 平尾</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── DAY 5 ─────────── -->
+<div class="day-section">
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-header-inner">
+      <div>
+        <div class="day-number">DAY 05</div>
+        <div class="day-title">晨間早餐 · 優雅返台</div>
+        <div class="day-date">4 月 14 日（二）</div>
+      </div>
+      <div class="day-chevron">⌄</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="scene-photo">
+      <img src="https://source.unsplash.com/800x500/?japanese,breakfast,morning" alt="日式早餐" loading="lazy">
+      <div class="scene-caption">最後一個清晨，與福岡道別</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">08:30</div>
+          <div class="tl-dot food"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label food">早餐（3 選 1）🌟</div>
+          <div class="tl-main">食堂おわん（首選）</div>
+          <div class="tl-desc">職人烤魚定食，用一頓正統和式早餐為旅程畫下完美句點。</div>
+          <div class="tl-backup">WHITE GLASS COFFEE（精品咖啡＋現烘麵包）或 bills 福岡（計程車 4 分鐘）</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">10:30</div>
+          <div class="tl-dot lodging"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label lodging">退房</div>
+          <div class="tl-main">飯店 Check-out</div>
+          <div class="tl-desc">建議 11:20 前完成退房，步行至櫛田神社前站。</div>
+          <div class="tl-tip">前一晚確認爸媽交通卡（Suica/PASMO）還有約 500 日圓餘額，確保進出站順暢。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">11:30</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">地鐵前往機場</div>
+          <div class="tl-main">櫛田神社前站 → 博多站 → 福岡機場</div>
+          <div class="tl-desc">11:33 博多站 → 11:45 福岡機場（國內線），站內有電梯與電動步道，轉乘輕鬆。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">11:55</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">接駁巴士</div>
+          <div class="tl-main">國內線 → 國際線免費接駁巴士 🚌</div>
+          <div class="tl-desc">班次密集，攜帶大型行李時留意站位與安全。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">12:15</div>
+          <div class="tl-dot transport"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">出發</div>
+          <div class="tl-main">星宇航空 Check-in</div>
+          <div class="tl-desc">時間充裕，可從容辦理登機手續，並在免稅店採買最後伴手禮。</div>
+          <div class="tl-tip">入關後「福砂屋」等熱門伴手禮通常需排隊 20 分鐘以上，請預留時間。</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-time">14:15</div>
+          <div class="tl-dot transport"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-label transport">起飛 ✈</div>
+          <div class="tl-main">星宇航空 · 福岡 → 台北</div>
+          <div class="tl-desc">15:45 抵達桃園，帶著滿滿的福岡回憶平安返家 🏠</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="section-label">長輩同行小叮嚀</div>
+<div class="tips-section">
+  <div class="tips-title">🎒 貼心提醒</div>
+  <div class="tips-grid">
+    <div class="tip-item">
+      <div class="tip-emoji">💳</div>
+      <div class="tip-text"><strong>交通卡</strong>：如果爸媽用 iPhone，建議把 Suica 或 PASMO 加入 Apple Wallet，刷進刷出免掏實體卡，最省事。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-emoji">🚻</div>
+      <div class="tip-text"><strong>洗手間</strong>：看到廁所就主動詢問長輩是否需要，日本百貨與車站廁所非常乾淨，舊街區（如旦過市場）較不好找。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-emoji">🦶</div>
+      <div class="tip-text"><strong>足部放鬆</strong>：每晚回飯店準備「休足時間」貼布。The Blossom 若有大浴場，強烈建議帶爸媽去泡澡，能大幅恢復隔天體力。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-emoji">🧥</div>
+      <div class="tip-text"><strong>穿搭</strong>：4 月福岡白天 18–22°C，晚間可降至 12°C。建議洋蔥式穿法，運河邊與港口風大，防風外套必備。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-emoji">📱</div>
+      <div class="tip-text"><strong>緊急聯繫</strong>：在手機存好飯店地址日文版、各餐廳預約名稱，緊急時可直接秀給計程車司機或店員看。</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-mark">🌸</span>
+  福岡家族之旅 · 2025 年 4 月<br>
+  帶著爸媽，去看看不同的風景
+</footer>
+
+<script>
+  // Falling petals
+  const petalContainer = document.getElementById('petals');
+  const petalEmojis = ['🌸', '🌺', '🌹'];
+  for (let i = 0; i < 12; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = petalEmojis[i % 3];
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.animationDuration = (6 + Math.random() * 8) + 's';
+    petal.style.animationDelay = (Math.random() * 10) + 's';
+    petal.style.fontSize = (14 + Math.random() * 12) + 'px';
+    petalContainer.appendChild(petal);
+  }
+
+  // Toggle single day
+  function toggleDay(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+    updateExpandBtn();
+  }
+
+  // Toggle all
+  function toggleAll() {
+    const allBodies = document.querySelectorAll('.day-body');
+    const allHeaders = document.querySelectorAll('.day-header');
+    const anyOpen = Array.from(allBodies).some(b => b.classList.contains('open'));
+    allBodies.forEach(b => b.classList.toggle('open', !anyOpen));
+    allHeaders.forEach(h => h.classList.toggle('open', !anyOpen));
+    updateExpandBtn();
+  }
+
+  function updateExpandBtn() {
+    const allBodies = document.querySelectorAll('.day-body');
+    const anyOpen = Array.from(allBodies).some(b => b.classList.contains('open'));
+    document.getElementById('expandBtn').textContent = anyOpen ? '收合所有天數 ▴' : '展開所有天數 ▾';
+  }
+
+  // Open Day 1 by default
+  window.addEventListener('DOMContentLoaded', () => {
+    const firstHeader = document.querySelector('.day-header');
+    const firstBody = document.querySelector('.day-body');
+    if (firstHeader && firstBody) {
+      firstHeader.classList.add('open');
+      firstBody.classList.add('open');
+      updateExpandBtn();
+    }
+  });
+</script>
+</body>
+</html>
